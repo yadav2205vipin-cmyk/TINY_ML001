@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Engine Fault Detection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Engine Health Engine</h1>
+        <p>AI-Powered Fault Detection & Edge Inference</p>
+    </header>
+
+    <div class="app-grid">
+        <!-- Input Panel -->
+        <div class="card">
+            <h2 style="font-size: 1.25rem; margin-bottom: 1.5rem; font-weight: 600;">Image Upload</h2>
+            
+            <form id="upload-form">
+                <!-- Drop Zone -->
+                <div id="drop-zone" class="upload-zone active">
+                    <i data-lucide="image-plus" class="upload-icon"></i>
+                    <p class="upload-text">Drag & drop engine image here</p>
+                    <p class="upload-hint">or click to browse from device</p>
+                    <input type="file" id="file-input" name="file" accept="image/jpeg, image/png, image/jpg">
+                </div>
+
+                <!-- Preview State -->
+                <div id="preview-section" class="preview-container">
+                    <img id="image-preview" src="" alt="Engine Preview">
+                    <div style="display: flex; gap: 1rem;">
+                        <button type="button" id="reset-btn" class="btn btn-secondary">
+                            <i data-lucide="x"></i> Clear
+                        </button>
+                        <button type="submit" id="analyze-btn" class="btn">
+                            <i data-lucide="cpu"></i> Analyze Engine
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Output Panel -->
+        <div class="card results-panel">
+            <h2 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1.5rem;">Diagnostic Results</h2>
+            
+            <div id="empty-state" class="empty-state">
+                <i data-lucide="activity" class="empty-icon"></i>
+                <p>Upload an engine image to see AI diagnostic results and FPGA transmission status.</p>
+            </div>
+
+            <div id="loading-state" class="loader-container">
+                <span class="loader"></span>
+                <p style="color: var(--text-muted);">Running neural network inference...</p>
+            </div>
+
+            <div id="result-state" class="result-content">
+                <div id="status-badge" class="status-badge status-healthy">
+                    Processing
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Detected Condition</span>
+                    <span id="res-class" class="detail-value" style="text-transform: capitalize;">-</span>
+                </div>
+                
+                <div class="detail-row" style="flex-direction: column; gap: 0.5rem; border-bottom: none;">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span class="detail-label">AI Confidence</span>
+                        <span id="res-conf" class="detail-value">0%</span>
+                    </div>
+                    <div class="confidence-bar-bg">
+                        <div id="res-bar" class="confidence-bar-fill"></div>
+                    </div>
+                </div>
+
+                <div class="uart-status">
+                    <div id="uart-indicator" class="indicator"></div>
+                    <div>
+                        <div style="font-weight: 500;">FPGA Hardware Link</div>
+                        <div id="uart-text" style="color: var(--text-muted); font-size: 0.75rem;">Awaiting inference...</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 1.5rem; display: flex; justify-content: center;">
+                    <button type="button" id="download-coe-btn" class="btn btn-secondary" style="display: none; width: 100%; justify-content: center;">
+                        <i data-lucide="download"></i> Download Vivado .COE File
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='app.js') }}?v=2.0"></script>
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>
